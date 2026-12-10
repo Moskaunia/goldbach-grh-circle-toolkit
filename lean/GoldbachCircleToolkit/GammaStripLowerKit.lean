@@ -48,8 +48,8 @@ theorem mem_stripSet_iff (a b R : ℝ) (z : ℂ) :
   exact ⟨fun h => ⟨h.1.1, h.1.2, h.2⟩, fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩⟩
 
 /-- **主下界**：`Γ` 在 `a ≤ Re z ≤ b`、`|Im z| ≤ R` 且避开极点时有正下界。 -/
-theorem Gamma_norm_ge_on_compact {a b R c : ℝ} (ha : 0 < a) (hab : a ≤ b) (hR : 0 < R)
-    (hc : 0 < c)
+theorem Gamma_norm_ge_on_compact {a b R c : ℝ} (_ha : 0 < a) (hab : a ≤ b) (hR : 0 < R)
+    (_hc : 0 < c)
     (h_away : ∀ z : ℂ, a ≤ z.re → z.re ≤ b → |z.im| ≤ R → ∀ n : ℕ, z ≠ -n) :
     ∃ d : ℝ, 0 < d ∧ ∀ z : ℂ, a ≤ z.re → z.re ≤ b → |z.im| ≤ R → d ≤ ‖Complex.Gamma z‖ := by
   have hne : (stripSet a b R).Nonempty := by
