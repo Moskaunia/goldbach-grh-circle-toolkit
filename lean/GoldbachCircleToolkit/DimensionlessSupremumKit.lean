@@ -23,7 +23,11 @@ import Mathlib
 
 namespace GoldbachCircleToolkit
 
-/-- `x * √x = x^(3/2)` 对 `x ≥ 0`。-/
+/-- `x * sqrt x = x^(3/2)` 对 `x ≥ 0`。
+
+这是 `ZetaZeroDensityFoundation.mul_sqrt_eq_rpow_three_halves`（在
+`ZetaGlobalZerosGrowthKit.lean`）的**严格推广**：那条要求 `0 < u`，本条允许 `x = 0`
+（此时两边都是 `0`）。取名不同的原因是定义域不同，而不是重述。 -/
 theorem mul_sqrt_eq_rpow {x : ℝ} (hx : 0 ≤ x) : x * Real.sqrt x = x ^ (3/2 : ℝ) := by
   rcases lt_or_eq_of_le hx with h | h
   · calc x * Real.sqrt x = x ^ (1 : ℝ) * x ^ (1 / 2 : ℝ) := by
@@ -33,7 +37,10 @@ theorem mul_sqrt_eq_rpow {x : ℝ} (hx : 0 ≤ x) : x * Real.sqrt x = x ^ (3/2 :
   · subst h
     norm_num
 
-/-- `s * √s ≤ t * √t` 对 `0 ≤ s ≤ t`（`x ↦ x√x` 单调）。-/
+/-- `s * sqrt s ≤ t * sqrt t` 对 `0 ≤ s ≤ t`（`x ↦ x sqrt x` 单调）。
+
+与 `MajorArcGRH.sqrt_le_two_mul`（在 `MajorArcSingular.lean`）形状相近但不同：
+那条给的是 `sqrt t ≤ 2 * sqrt s` 型的**两点比较**，本条给的是 `x * sqrt x` 的**单调性**。 -/
 theorem mul_sqrt_le_mul_sqrt {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
     s * Real.sqrt s ≤ t * Real.sqrt t := by
   rw [mul_sqrt_eq_rpow hs, mul_sqrt_eq_rpow (le_trans hs hst)]
