@@ -10,11 +10,14 @@ the error term of the reciprocal stationary-phase (van der Corput B-process) exp
    and `x^(3/2)`.
 2. Supremum bounds for the dimensionless error profile
    `g t = (√t + 2√2) * (1 + log (6 + t)) / (1 + t)` on `t > 0`:
-   a sharp bound `g t ≤ 25/3` and an independent crude bound `g t ≤ 10`.
+   a rational upper bound `g t ≤ 25/3` with about 2.2 percent slack, and an independent crude bound `g t ≤ 10`.
 
 Both bounds are proved independently, so a consumer can trade certificate size
-against constant quality. The sharp constant `25/3` is attained as `t → 0⁺`;
-the crude `10` has slack roughly a factor 1.2 and is far shorter to check.
+against constant quality. `25/3` is a rational upper bound with about 2.2 percent
+slack: the one-sided limit is `g (0+) = 2 * sqrt 2 * (1 + log 6)`, roughly 7.8963, and the
+supremum is attained in the interior, roughly 8.1504 at `t` near 0.0334 (see the docstrings
+on the two theorems below). The crude `10` has slack roughly a factor 1.2 and is far shorter
+to check.
 
 Depends ONLY on Mathlib (zero external assumptions; standard kernel foundations).
 Static-guard clean: no double quotes, no guillemets, no percent operator.
