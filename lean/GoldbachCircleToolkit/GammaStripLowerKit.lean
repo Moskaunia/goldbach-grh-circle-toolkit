@@ -9,7 +9,9 @@ vertical strip that avoids its poles.
 `isCompact_stripSet` and `mem_stripSet_iff` set it up. `Gamma_norm_ge_on_compact`
 then gives `∃ d > 0, ∀ z in the strip, d <= ‖Gamma z‖`, assuming the strip misses
 every nonpositive integer (the poles of Gamma). `Gamma_normSq_ge_on_compact` is
-the same statement for `Complex.normSq`.
+the same statement for `Complex.normSq`, and `Gamma_norm_ge_on_pos_strip` is the
+right-half-plane specialisation, where the pole condition holds automatically
+because every pole has real part `<= 0`.
 
 Motivation: the companion module `GammaStripDecayKit` gives the matching UPPER
 bound along a vertical strip. Contour-shifting needs both: the upper bound
@@ -48,8 +50,7 @@ theorem mem_stripSet_iff (a b R : ℝ) (z : ℂ) :
   exact ⟨fun h => ⟨h.1.1, h.1.2, h.2⟩, fun h => ⟨⟨h.1, h.2.1⟩, h.2.2⟩⟩
 
 /-- **主下界**：`Γ` 在 `a ≤ Re z ≤ b`、`|Im z| ≤ R` 且避开极点时有正下界。 -/
-theorem Gamma_norm_ge_on_compact {a b R c : ℝ} (_ha : 0 < a) (hab : a ≤ b) (hR : 0 < R)
-    (_hc : 0 < c)
+theorem Gamma_norm_ge_on_compact {a b R : ℝ} (hab : a ≤ b) (hR : 0 < R)
     (h_away : ∀ z : ℂ, a ≤ z.re → z.re ≤ b → |z.im| ≤ R → ∀ n : ℕ, z ≠ -n) :
     ∃ d : ℝ, 0 < d ∧ ∀ z : ℂ, a ≤ z.re → z.re ≤ b → |z.im| ≤ R → d ≤ ‖Complex.Gamma z‖ := by
   have hne : (stripSet a b R).Nonempty := by
@@ -71,16 +72,30 @@ theorem Gamma_norm_ge_on_compact {a b R c : ℝ} (_ha : 0 < a) (hab : a ≤ b) (
     exact hmin ((mem_stripSet_iff a b R z).mpr ⟨h1, h2, h3⟩)
 
 /-- 同一区域上模平方形式的正下界（与 `normSq_Gamma_strip_le` 同型）。 -/
-theorem Gamma_normSq_ge_on_compact {a b R c : ℝ} (ha : 0 < a) (hab : a ≤ b) (hR : 0 < R)
-    (hc : 0 < c)
+theorem Gamma_normSq_ge_on_compact {a b R : ℝ} (hab : a ≤ b) (hR : 0 < R)
     (h_away : ∀ z : ℂ, a ≤ z.re → z.re ≤ b → |z.im| ≤ R → ∀ n : ℕ, z ≠ -n) :
     ∃ d : ℝ, 0 < d ∧ ∀ z : ℂ, a ≤ z.re → z.re ≤ b → |z.im| ≤ R →
       d ≤ Complex.normSq (Complex.Gamma z) := by
-  obtain ⟨d, hd, hle⟩ := Gamma_norm_ge_on_compact ha hab hR hc h_away
+  obtain ⟨d, hd, hle⟩ := Gamma_norm_ge_on_compact hab hR h_away
   refine ⟨d ^ 2, pow_pos hd 2, fun z h1 h2 h3 => ?_⟩
   have h := hle z h1 h2 h3
   have hnn : (0 : ℝ) ≤ ‖Complex.Gamma z‖ := norm_nonneg _
   have hsq : d ^ 2 ≤ ‖Complex.Gamma z‖ ^ 2 := by nlinarith [hd.le, h]
   linarith [Complex.sq_norm (Complex.Gamma z)]
+
+/-- `0 < a` 的右半平面特化：此时 `h_away` 自动成立，调用方不必再证 `z ≠ -n`。
+
+条带整体位于 `Re z ≥ a > 0`，而 `Γ` 的极点只在 `0, -1, -2, …` 上（实部 `≤ 0`），
+两者不相交，于是极点条件从陈述里消失。这是给右半平面调用方的零代价特化。 -/
+theorem Gamma_norm_ge_on_pos_strip {a b R : ℝ} (ha : 0 < a) (hab : a ≤ b) (hR : 0 < R) :
+    ∃ d : ℝ, 0 < d ∧ ∀ z : ℂ, a ≤ z.re → z.re ≤ b → |z.im| ≤ R → d ≤ ‖Complex.Gamma z‖ := by
+  have h_away : ∀ z : ℂ, a ≤ z.re → z.re ≤ b → |z.im| ≤ R → ∀ n : ℕ, z ≠ -n := by
+    intro z h1 _ _ n hz
+    have hre : (-(n : ℂ)).re = -(n : ℝ) := by simp
+    have h1' : a ≤ (-(n : ℂ)).re := by rw [← hz]; exact h1
+    rw [hre] at h1'
+    have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+    linarith
+  exact Gamma_norm_ge_on_compact hab hR h_away
 
 end GoldbachCircleToolkit

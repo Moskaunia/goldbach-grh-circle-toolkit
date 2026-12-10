@@ -14,8 +14,8 @@ theorem gammaStripLowerDemo :
     rw [hre] at h1'
     have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     linarith
-  exact Gamma_norm_ge_on_compact (a := 1) (b := 2) (R := 3) (c := 1)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) h_away
+  exact Gamma_norm_ge_on_compact (a := 1) (b := 2) (R := 3)
+    (by norm_num) (by norm_num) h_away
 
 /-- 同一区域上模平方形式：`Gamma_normSq_ge_on_compact` 的下界是模形式下界的平方。 -/
 theorem gammaStripLowerDemo_normSq :
@@ -28,8 +28,8 @@ theorem gammaStripLowerDemo_normSq :
     rw [hre] at h1'
     have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     linarith
-  exact Gamma_normSq_ge_on_compact (a := 1) (b := 2) (R := 3) (c := 1)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) h_away
+  exact Gamma_normSq_ge_on_compact (a := 1) (b := 2) (R := 3)
+    (by norm_num) (by norm_num) h_away
 
 /-- 下界与上界并存：同一条带上既压得住上界（`GammaStripDecayKit`），又有正下界。
 这里只用本模块，展示下界可当 `d > 0` 的显式常数取出。 -/
