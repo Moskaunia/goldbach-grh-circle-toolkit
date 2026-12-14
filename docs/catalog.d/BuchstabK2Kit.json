@@ -1,0 +1,22 @@
+{
+  "id": "BuchstabK2Kit",
+  "kind": "lean",
+  "stage": "explicit-bounds",
+  "summary": "Conditional two-sided rational bound 0.539 < (2/25) * integral < 0.631 for the kappa=2 Buchstab (delay-equation) pair at s=5, under 4.2664 < beta < 4.2665 (beta_2 = 4.266450 has no defining equation in the sources, so the statement stays conditional). The proof gives the strictly tighter 0.55696 < ... < 0.60376, and covers slab 2 only. Pure Mathlib.",
+  "path": "lean/GoldbachCircleToolkit/BuchstabK2Kit.lean",
+  "import": "GoldbachCircleToolkit.BuchstabK2Kit",
+  "imports": ["Mathlib"],
+  "symbols": [
+    "ChenSections.EulerGamma.exp_gamma_bounds",
+    "GoldbachCircleToolkit.BuchstabK2.A2_bounds",
+    "GoldbachCircleToolkit.BuchstabK2.log_16332_bounds",
+    "GoldbachCircleToolkit.BuchstabK2.log_9_5_bounds",
+    "GoldbachCircleToolkit.BuchstabK2.integrand_antitoneOn_A",
+    "GoldbachCircleToolkit.BuchstabK2.integrand_antitoneOn_B",
+    "GoldbachCircleToolkit.BuchstabK2.f2_five_bounds"
+  ],
+  "references": [
+    "lean/Examples/BuchstabK2KitDemo.lean",
+    "docs/attribution.d/BuchstabK2Kit.md"
+  ]
+}
