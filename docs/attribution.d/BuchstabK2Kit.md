@@ -1,8 +1,8 @@
 # Attribution for `BuchstabK2Kit`
 
 - **Contributor and license.** `Moskaunia`, Apache-2.0 (`CONTRIBUTING.md:277` — same licence as upstream `CGandGameEngineLearner/goldbach-proofs`). The full copyright and licence notice is kept in the module header, as `CONTRIBUTING.md:279` requires for adapted code; `scripts/to_delivery_fragment.py --drop-header` strips that header when a delivery fragment is cut (`CONTRIBUTING.md:280`).
-- **Module.** [BuchstabK2Kit.lean](../../lean/GoldbachCircleToolkit/BuchstabK2Kit.lean) — 522 lines / 25,270 B: 26 new declarations (22 theorems, 4 `noncomputable def`s) in the module-local namespace `GoldbachCircleToolkit.BuchstabK2`. The `ChenSections.EulerGamma` enclosures this kit consumes are **not** declared here; they are imported from [BuchstabSquareKit.lean](../../lean/GoldbachCircleToolkit/BuchstabSquareKit.lean).
-- **Worked example.** [BuchstabK2KitDemo.lean](../../lean/Examples/BuchstabK2KitDemo.lean) — `buchstabK2Demo` instantiates the conditional enclosure at the decimal value `beta_2 = 4.26645`, discharging both hypotheses with `norm_num`.
+- **Module.** [BuchstabK2Kit.lean](../../lean/GoldbachCircleToolkit/BuchstabK2Kit.lean) — 1,744 lines / 82,747 B: 86 new declarations (74 theorems, 12 `noncomputable def`s) in the module-local namespace `GoldbachCircleToolkit.BuchstabK2`. The `ChenSections.EulerGamma` enclosures this kit consumes are **not** declared here; they are imported from [BuchstabSquareKit.lean](../../lean/GoldbachCircleToolkit/BuchstabSquareKit.lean).
+- **Worked example.** [BuchstabK2KitDemo.lean](../../lean/Examples/BuchstabK2KitDemo.lean) — `buchstabK2Demo` and `buchstabK2SixDemo` instantiate the conditional enclosures for `f_2(5)` and `f_2(6)` at the decimal value `beta_2 = 4.26645`, discharging both hypotheses with `norm_num`.
 
 ## Imported block — re-exported by `import`, not re-declared
 
@@ -13,16 +13,19 @@
 
 ## New in this contribution
 
-- 26 declarations in `GoldbachCircleToolkit.BuchstabK2`, all downstream of the imported `exp_gamma_bounds`:
+- 86 declarations in `GoldbachCircleToolkit.BuchstabK2`, all downstream of the imported `exp_gamma_bounds`:
   - `A2` / `A2_bounds` — `A2 = 8 exp (2 gamma)`, `25.3776 < A2 < 25.378`;
   - two self-contained rational logarithm enclosures `log_16332_bounds` (`log (4083/2500) ∈ (0.4905, 0.4906)`) and `log_9_5_bounds` (`log (9/5) ∈ (0.5877, 0.5879)`), both from `Real.sum_range_le_log_div` / `Real.log_div_le_sum_range_add` (geometric series plus tail term);
   - `sigma2`, `sigma2_at_two`, `bPoly` and its continuity / derivative / two lower bounds;
   - `integrand`, its continuity and derivative, `integrand_deriv_nonpos_A/B`, `integrand_antitoneOn_A/B` (on `[3.2664, 3.6]` and `[3.6, 4]`), four endpoint enclosures;
-  - the main theorem `f2_five_bounds`.
-- **The main theorem is conditional.** `f2_five_bounds (β : ℝ) (hβ1 : 4.2664 < β) (hβ2 : β < 4.2665)` bounds `(2 / 25) * (∫ s in (β - 1)..4, integrand s)` between `0.539` and `0.631`. `β` plays the second branch point `β₂ = 4.266450`, which the literature (Diamond–Halberstam–Richert 1988, Appendix III p. 345; cf. Li–Liu, arXiv:2501.15033, Lemma 3.1) gives only as a decimal, with **no defining equation**, so it cannot be discharged here and appears as a hypothesis.
+  - the main theorem `f2_five_bounds` (slab 2);
+  - slab-3 additions: further rational log enclosures (`log_3_2_bounds`, `log_17_10_bounds`, `log_19_10_bounds`, `log_1075_716_bounds`, `log_45_31_bounds` and the `log_*_half_bounds` / `log_*_bounds` endpoint forms), `bPoly_continuousOn_24` / `bPoly_antitoneOn` / endpoint values, `integrand_intervalIntegrable`, `integral_rat`, the interval squeezes `slab2_upper` / `slab2_lower`, the slab-3 solution `g3`, `C3`, `integrand3`, and `integrand6 s = if s ≤ 4 then integrand s else integrand3 s`;
+  - rational envelopes `upperEnv`, `lowerEnv`, their primitives `U3`, `L3`, the derivative and integral certificates `hasDerivAt_U3`, `hasDerivAt_L3`, `upperEnv_integral_value`, `lowerEnv_integral_value`, the bounds `integrand3_le_upperEnv`, `lowerEnv_le_integrand3`, and the division helpers `A2_div_ge`, `A2_div_le`;
+  - the main theorem `f2_six_bounds` (slabs 2 and 3).
+- **The main theorems are conditional.** `f2_five_bounds (β : ℝ) (hβ1 : 4.2664 < β) (hβ2 : β < 4.2665)` bounds `(2 / 25) * (∫ s in (β - 1)..4, integrand s)` between `0.539` and `0.631`, and `f2_six_bounds` under the same hypotheses bounds `(1 / 18) * (∫ s in (β - 1)..5, integrand6 s)` between `0.874` and `0.897`. `β` plays the second branch point `β₂ = 4.266450`, which the literature (Diamond–Halberstam–Richert 1988, Appendix III p. 345; cf. Li–Liu, arXiv:2501.15033, Lemma 3.1) gives only as a decimal, with **no defining equation**, so it cannot be discharged here and appears as a hypothesis.
 - **The proof goes strictly tighter than the statement.** The two-block endpoint enclosure gives `6.962 ≤ ∫ ≤ 7.547`, i.e. `0.55696 < (2/25)∫ < 0.60376`; the statement keeps the wider `0.539 / 0.631` for downstream slack. The naive reading `F = A2 / u²` would give only `0.5252856506`, so the `1/σ₂` branch is load-bearing.
-- **Scope.** Only slab 2 of the `kappa = 2` pair is covered (`f₂(5)`). `f₂(6)` and `α₂` need slab 3 of `σ₂` and are out of scope. The change of variable `s = t - 1` is carried out on paper; the Lean statement integrates directly in `s`. Dependencies: `Mathlib` and `GoldbachCircleToolkit.BuchstabSquareKit`.
-- Axiom footprint: `#print axioms` on `f2_five_bounds` and `A2_bounds` reports `[propext, Classical.choice, Quot.sound]` in the development copy; the module body intentionally carries **no** `#print axioms` (261 modules in the repo, 0 of them keep one). `verify.py` / `scripts/verify_full_mathlib.py --allowed-axioms propext,Classical.choice,Quot.sound` re-establish this at PR time and the output is pasted in the PR body.
+- **Scope.** Slabs 2 and 3 of the `kappa = 2` pair are covered (`f₂(5)` and `f₂(6)`); `α₂` is out of scope. The change of variable `s = t - 1` is carried out on paper; the Lean statements integrate directly in `s`. Dependencies: `Mathlib` and `GoldbachCircleToolkit.BuchstabSquareKit`.
+- Axiom footprint: `#print axioms` on `f2_five_bounds`, `f2_six_bounds` and `A2_bounds` reports `[propext, Classical.choice, Quot.sound]` in the development copy; the module body intentionally carries **no** `#print axioms` (261 modules in the repo, 0 of them keep one). `verify.py` / `scripts/verify_full_mathlib.py --allowed-axioms propext,Classical.choice,Quot.sound` re-establish this at PR time and the output is pasted in the PR body.
 
 ## Model and harness (`CONTRIBUTING.md:265` format)
 

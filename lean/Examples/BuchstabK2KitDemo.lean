@@ -14,4 +14,10 @@ theorem buchstabK2Demo :
       (2 / 25) * (∫ s in ((4.26645 : ℝ) - 1)..4, integrand s) < (0.631 : ℝ) :=
   f2_five_bounds 4.26645 (by norm_num) (by norm_num)
 
+/-- The slab-3 conditional enclosure for `f_2(6)`, instantiated at `beta_2 = 4.26645`. -/
+theorem buchstabK2SixDemo :
+    (0.874 : ℝ) < (1 / 18) * (∫ s in ((4.26645 : ℝ) - 1)..5, integrand6 s) ∧
+      (1 / 18) * (∫ s in ((4.26645 : ℝ) - 1)..5, integrand6 s) < (0.897 : ℝ) :=
+  f2_six_bounds 4.26645 (by norm_num) (by norm_num)
+
 end GoldbachCircleToolkitExamples
