@@ -19,7 +19,12 @@
     "GoldbachCircleToolkit.BuchstabK2.integrand6",
     "GoldbachCircleToolkit.BuchstabK2.upperEnv",
     "GoldbachCircleToolkit.BuchstabK2.lowerEnv",
-    "GoldbachCircleToolkit.BuchstabK2.f2_six_bounds"
+    "GoldbachCircleToolkit.BuchstabK2.f2_six_bounds",
+    "GoldbachCircleToolkit.BuchstabK2.delay_identity_k2",
+    "GoldbachCircleToolkit.BuchstabK2.F2",
+    "GoldbachCircleToolkit.BuchstabK2.integrand_eq_shift",
+    "GoldbachCircleToolkit.BuchstabK2.integral_shift_eq",
+    "GoldbachCircleToolkit.BuchstabK2.f2_five_bounds_orig"
   ],
   "references": [
     "lean/Examples/BuchstabK2KitDemo.lean",

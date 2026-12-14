@@ -197,6 +197,28 @@ theorem bPoly_hasDerivAt (u : ℝ) (hu : 0 < u) :
   unfold bPoly
   exact h
 
+/-- `b' u = -2 (u-2)^2 / u^3` 的逐字延迟方程形式（并入自 `DelayOdeK2.lean`，
+与 `bPoly_hasDerivAt` 同一条恒等式；`bPoly u = sigma_2 u * A_2 / u^2`）。 -/
+theorem delay_identity_k2 (u : ℝ) (hu : 0 < u) :
+    HasDerivAt ((((fun _ : ℝ => (4 : ℝ)) - fun y => 2 * Real.log (y / 2)) - fun y => 8 * y⁻¹)
+        + fun y => 4 * (y ^ 2)⁻¹) (-2 * (u - 2) ^ 2 / u ^ 3) u := by
+  have hu0 : u ≠ 0 := hu.ne'
+  have hhalf : u / 2 ≠ 0 := by positivity
+  have hlog : HasDerivAt (fun v : ℝ => Real.log (v / 2)) ((1 / 2) / (u / 2)) u :=
+    ((hasDerivAt_id u).div_const 2).log hhalf
+  have hinv : HasDerivAt (fun v : ℝ => v⁻¹) (-(u ^ 2)⁻¹) u := hasDerivAt_inv hu0
+  have hinv2 : HasDerivAt (fun v : ℝ => (v ^ 2)⁻¹)
+      (-((2 : ℝ) * u ^ (2 - 1)) / (u ^ 2) ^ 2) u :=
+    (hasDerivAt_pow 2 u).inv (by positivity)
+  have h := (((hasDerivAt_const (x := u) (c := (4 : ℝ))).sub (hlog.const_mul 2)).sub
+      (hinv.const_mul 8)).add (hinv2.const_mul 4)
+  have hd : 0 - 2 * (1 / 2 / (u / 2)) - 8 * -(u ^ 2)⁻¹ + 4 * (-(2 * u ^ (2 - 1)) / (u ^ 2) ^ 2)
+      = -2 * (u - 2) ^ 2 / u ^ 3 := by
+    field_simp
+    ring
+  rw [hd] at h
+  exact h
+
 /-! ### b 在两个小块上的下界（只用于除法与单调判据） -/
 
 set_option maxHeartbeats 800000 in
@@ -245,7 +267,7 @@ theorem integrand_continuousOn : ContinuousOn integrand (Set.Icc (3.2664 : ℝ) 
   have hbx : (0 : ℝ) < bPoly x := by
     by_cases h : x ≤ 3.6
     · linarith [bPoly_ge_A hx0 h]
-    · push Not at h
+    · simp only [not_le] at h
       linarith [bPoly_ge_B h.le hx4]
   have hx2 : (0 : ℝ) < x ^ 2 := by positivity
   exact (mul_pos hx2 hbx).ne'
@@ -1740,5 +1762,37 @@ theorem f2_six_bounds (β : ℝ) (hβ1 : 4.2664 < β) (hβ2 : β < 4.2665) :
   · rw [hsplit]
     have hJK : J + K ≤ (16.1353 : ℝ) := by linarith [hJhi, hKhi]
     linarith [hJK]
+
+/-! ### 换元 `s = t - 1` 的形式化（`F₂ u = 1 / σ₂ u` 的 slab-2 闭式） -/
+
+/-- `F₂ u = 1 / σ₂ u` 在 slab-2 上的闭式：`A₂ / (u² bPoly u)`。 -/
+noncomputable def F2 (u : ℝ) : ℝ := A2 / (u ^ 2 * bPoly u)
+
+theorem integrand_eq_shift (s : ℝ) : integrand s = (s + 1) * F2 s := by
+  unfold integrand F2
+  ring
+
+/-- 换元 `s = t - 1`：`∫_{β}^{5} t F₂(t-1) dt = ∫_{β-1}^{4} (s+1) F₂(s) ds`。 -/
+theorem integral_shift_eq (β : ℝ) :
+    (∫ t in β..5, t * F2 (t - 1)) = ∫ s in (β - 1)..4, integrand s := by
+  have h := intervalIntegral.integral_comp_sub_right
+    (f := fun u : ℝ => (u + 1) * F2 u) (a := β) (b := (5 : ℝ)) (d := (1 : ℝ))
+  rw [show (5 : ℝ) - 1 = 4 by norm_num] at h
+  have hl : (∫ t in β..5, t * F2 (t - 1))
+      = ∫ t in β..5, (t - 1 + 1) * F2 (t - 1) := by
+    refine intervalIntegral.integral_congr ?_
+    intro x _
+    ring
+  rw [hl, h]
+  refine intervalIntegral.integral_congr ?_
+  intro s _
+  rw [integrand_eq_shift]
+
+/-- 原 `t` 形式的主定理：`(2/25) ∫_{β}^{5} t F₂(t-1) dt` 的双侧界。 -/
+theorem f2_five_bounds_orig (β : ℝ) (h1 : 4.2664 < β) (h2 : β < 4.2665) :
+    (0.539 : ℝ) < (2 / 25) * (∫ t in β..5, t * F2 (t - 1)) ∧
+      (2 / 25) * (∫ t in β..5, t * F2 (t - 1)) < (0.631 : ℝ) := by
+  rw [integral_shift_eq β]
+  exact f2_five_bounds β h1 h2
 
 end GoldbachCircleToolkit.BuchstabK2
