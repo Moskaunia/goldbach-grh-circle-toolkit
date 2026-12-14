@@ -15,6 +15,6 @@ theorem mobiusPrimeDemo :
     (∀ q : ℕ, q.Prime → q.divisors = ({1, q} : Finset ℕ)) ∧
       (∀ (q : ℕ) (f : ℕ → ℤ), q.Prime →
         ∑ g ∈ q.divisors, (ArithmeticFunction.moebius g : ℤ) * f g = f 1 - f q) :=
-  ⟨fun q hq => prime_divisors_two hq, fun q f hq => sum_divisors_prime hq f⟩
+  ⟨fun _q hq => prime_divisors_two hq, fun _q f hq => sum_divisors_prime hq f⟩
 
 end GoldbachCircleToolkitExamples
