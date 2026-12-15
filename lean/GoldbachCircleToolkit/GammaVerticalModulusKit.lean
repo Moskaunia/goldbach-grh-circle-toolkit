@@ -18,7 +18,6 @@ Exact modulus identities for the Gamma function on vertical lines, together
 with the elementary hyperbolic estimates used to bound them.
 
 * `norm_Gamma_I_sq` : `‖Γ(i w)‖² = π / (w sinh(π w))` for `w ≠ 0`
-* `norm_Gamma_I_sq_abs` : `‖Γ(i w)‖² = π / (|w| sinh(π |w|))`
 * `norm_Gamma_one_sub_I_sq` : `‖Γ(1 - i t)‖² = π |t| / sinh(π |t|)`
 * `norm_Gamma_half_add_I_sq` : `‖Γ(1/2 + i z)‖² = π / cosh(π z)`
 * `norm_Gamma_neg_half_add_I_sq` : `‖Γ(-1/2 + i z)‖² = π / ((1/4 + z²) cosh(π z))`
@@ -147,12 +146,6 @@ theorem norm_Gamma_I_sq (w : ℝ) (hw : w ≠ 0) :
       _ = Real.pi := by field_simp [hS]
   rw [hsq, ← mul_sinh_pi_eq_abs w]
 
-/-- Positive form: `|Γ(iw)|² = π / (|w| sinh(π|w|))`. -/
-theorem norm_Gamma_I_sq_abs (w : ℝ) (hw : w ≠ 0) :
-    ‖Complex.Gamma ((w : ℂ) * Complex.I)‖ ^ 2 =
-      Real.pi / (|w| * Real.sinh (Real.pi * |w|)) := by
-  rw [norm_Gamma_I_sq w hw, ← mul_sinh_pi_eq_abs w]
-
 /-- `|Γ(1-it)|² = π |t| / sinh(π|t|)`. -/
 theorem norm_Gamma_one_sub_I_sq (t : ℝ) (ht : t ≠ 0) :
     ‖Complex.Gamma (1 - (t : ℂ) * Complex.I)‖ ^ 2 =
@@ -168,7 +161,7 @@ theorem norm_Gamma_one_sub_I_sq (t : ℝ) (ht : t ≠ 0) :
       Real.pi / (|t| * Real.sinh (Real.pi * |t|)) := by
     have harg : (-(t : ℂ) * Complex.I) = (((-t : ℝ) : ℂ) * Complex.I) := by
       push_cast; ring
-    rw [harg, norm_Gamma_I_sq_abs (-t) (neg_ne_zero.mpr ht)]
+    rw [harg, norm_Gamma_I_sq (-t) (neg_ne_zero.mpr ht), mul_sinh_pi_eq_abs (-t)]
     simp only [abs_neg]
   rw [hn1, hG]
   have hS : Real.sinh (Real.pi * |t|) ≠ 0 :=

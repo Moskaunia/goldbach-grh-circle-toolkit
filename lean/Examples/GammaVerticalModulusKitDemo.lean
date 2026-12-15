@@ -13,7 +13,7 @@ namespace GoldbachCircleToolkitExamples
 theorem gammaVerticalImaginaryAxisDemo (w : ℝ) (hw : w ≠ 0) :
     ‖Complex.Gamma ((w : ℂ) * Complex.I)‖ ^ 2 =
       Real.pi / (|w| * Real.sinh (Real.pi * |w|)) :=
-  norm_Gamma_I_sq_abs w hw
+  by rw [norm_Gamma_I_sq w hw, ← mul_sinh_pi_eq_abs w]
 
 /-- The modulus of `Γ(1 - it)` on the vertical line `Re = 1`. -/
 theorem gammaVerticalOneSubDemo (t : ℝ) (ht : t ≠ 0) :
